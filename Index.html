@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Name - Making a Difference</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for modals */
+        .modal {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+        /* Hide scrollbar for slider container */
+        #slider-container::-webkit-scrollbar {
+            display: none;
+        }
+        #slider-container {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Loading spinner */
+        .spinner {
+            border-top-color: #3b82f6;
+            -webkit-animation: spin 1s ease-in-out infinite;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center max-w-7xl">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-blue-700">NGO Name</a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="text-gray-600 hover:text-blue-700">Home</a>
+                <a href="#about" class="text-gray-600 hover:text-blue-700">About Us</a>
+                <a href="#activities" class="text-gray-600 hover:text-blue-700">Activities</a>
+                <a href="#events" class="text-gray-600 hover:text-blue-700">Events</a>
+                <a href="#contact" class="text-gray-600 hover:text-blue-700">Contact</a>
+                <button class="donate-btn bg-blue-600 text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 transition duration-300">
+                    Donate Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg">
+            <a href="#home" class="block px-6 py-3 text-gray-600 hover:bg-gray-50">Home</a>
+            <a href="#about" class="block px-6 py-3 text-gray-600 hover:bg-gray-50">About Us</a>
+            <a href="#activities" class="block px-6 py-3 text-gray-600 hover:bg-gray-50">Activities</a>
+            <a href="#events" class="block px-6 py-3 text-gray-600 hover:bg-gray-50">Events</a>
+            <a href="#contact" class="block px-6 py-3 text-gray-600 hover:bg-gray-50">Contact</a>
+            <div class="px-6 py-4">
+                <button class="donate-btn w-full bg-blue-600 text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 transition duration-300">
+                    Donate Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative h-[80vh] min-h-[500px] flex items-center justify-center text-white text-center">
+            <!-- Background Image -->
+            <img src="https://placehold.co/1600x900/a0aec0/ffffff?text=Our+Community+Work" 
+                 alt="Community work by the NGO"
+                 class="absolute inset-0 w-full h-full object-cover -z-10">
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-black/50"></div>
+            
+            <div class="relative z-10 p-6">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Making a Difference, Together</h1>
+                <p class="text-lg md:text-2xl mb-8 max-w-2xl mx-auto">
+                    Join us in our mission to support communities and create lasting change.
+                </p>
+                <button class="donate-btn bg-blue-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition duration-300">
+                    Support Our Cause
+                </button>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-5xl text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Who We Are</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                    We are a non-profit organization dedicated to improving lives through sustainable development, education, and healthcare initiatives. For over a decade, we have been working tirelessly in underserved communities to provide opportunities, foster growth, and build a brighter future for all. Our strength comes from our passionate volunteers, generous donors, and the resilient communities we serve.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-8">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-2">Our Mission</h3>
+                        <p class="text-gray-600">To empower vulnerable populations by providing access to essential resources and creating sustainable solutions for positive social change.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-2xl font-semibold text-blue-700 mb-2">Our Vision</h3>
+                        <p class="text-gray-600">A world where every individual has the opportunity to thrive, free from poverty and injustice, in a safe and healthy environment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities Section (Gallery) -->
+        <section id="activities" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">Our Activities</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Gallery Item 1: Education -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 activity-card" data-activity-name="Education Programs">
+                        <img src="https://placehold.co/600x400/3182ce/ffffff?text=Education+Program" 
+                             alt="Children in a classroom"
+                             class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Education Programs</h3>
+                            <p class="text-gray-600 mb-4">Providing quality education and learning materials to children in rural areas.</p>
+                            <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors read-story-btn">
+                                Read Impact Story ✨
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 2: Health -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 activity-card" data-activity-name="Medical Health Camps">
+                        <img src="https://placehold.co/600x400/38a169/ffffff?text=Health+Camp" 
+                             alt="Medical professionals at a health camp"
+                             class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Medical Health Camps</h3>
+                            <p class="text-gray-600 mb-4">Organizing free health check-ups and distributing essential medicines.</p>
+                            <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors read-story-btn">
+                                Read Impact Story ✨
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 3: Food -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 activity-card" data-activity-name="Food Distribution">
+                        <img src="https://placehold.co/600x400/dd6b20/ffffff?text=Food+Distribution" 
+                             alt="Volunteers distributing food"
+                             class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Food Distribution</h3>
+                            <p class="text-gray-600 mb-4">Ensuring food security for families in need through regular distribution drives.</p>
+                            <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors read-story-btn">
+                                Read Impact Story ✨
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 4: Water -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 activity-card" data-activity-name="Clean Water Projects">
+                        <img src="https://placehold.co/600x400/d53f8c/ffffff?text=Clean+Water" 
+                             alt="A new water well"
+                             class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Clean Water Projects</h3>
+                            <p class="text-gray-600 mb-4">Installing wells and water purification systems for access to safe drinking water.</p>
+                            <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors read-story-btn">
+                                Read Impact Story ✨
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 5: Skills -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 activity-card" data-activity-name="Skill Development">
+                        <img src="https://placehold.co/600x400/805ad5/ffffff?text=Skill+Training" 
+                             alt="People in a vocational training class"
+                             class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Skill Development</h3>
+                            <p class="text-gray-600 mb-4">Empowering individuals with vocational training for better livelihood opportunities.</p>
+                            <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors read-story-btn">
+                                Read Impact Story ✨
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Gallery Item 6: Community -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 activity-card" data-activity-name="Community Building">
+                        <img src="https://placehold.co/600x400/c05621/ffffff?text=Community+Building" 
+                             alt="Community members working together"
+                             class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Community Building</h3>
+                            <p class="text-gray-600 mb-4">Fostering strong community bonds through group projects and events.</p>
+                            <button class="w-full bg-green-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-green-600 transition-colors read-story-btn">
+                                Read Impact Story ✨
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Slider Section -->
+        <section id="events" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">Past Events Showcase</h2>
+                
+                <div class="relative">
+                    <!-- Slider Container -->
+                    <div id="slider-container" class="flex overflow-x-auto scroll-smooth snap-x snap-mandatory rounded-lg shadow-lg bg-gray-100">
+                        <!-- Slide 1 -->
+                        <div class="flex-shrink-0 w-full snap-center text-center">
+                            <img src="https://placehold.co/1200x600/3182ce/ffffff?text=Annual+Gala+2024" 
+                                 alt="Annual Gala 2024"
+                                 class="w-full h-[300px] md:h-[500px] object-cover">
+                            <p class="text-lg font-semibold p-4">Annual Gala 2024</p>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="flex-shrink-0 w-full snap-center text-center">
+                            <img src="https://placehold.co/1200x600/38a169/ffffff?text=Community+Tree+Planting+Drive" 
+                                 alt="Community Tree Planting Drive"
+                                 class="w-full h-[300px] md:h-[500px] object-cover">
+                            <p class="text-lg font-semibold p-4">Community Tree Planting Drive</p>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="flex-shrink-0 w-full snap-center text-center">
+                            <img src="https://placehold.co/1200x600/dd6b20/ffffff?text=Winter+Blanket+Donation" 
+                                 alt="Winter Blanket Donation"
+                                 class="w-full h-[300px] md:h-[500px] object-cover">
+                            <p class="text-lg font-semibold p-4">Winter Blanket Donation</p>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="flex-shrink-0 w-full snap-center text-center">
+                            <img src="https://placehold.co/1200x600/d53f8c/ffffff?text=School+Supply+Distribution" 
+                                 alt="School Supply Distribution"
+                                 class="w-full h-[300px] md:h-[500px] object-cover">
+                            <p class="text-lg font-semibold p-4">School Supply Distribution</p>
+                        </div>
+                    </div>
+
+                    <!-- Prev/Next Buttons -->
+                    <button id="slider-prev" class="absolute top-1/2 -translate-y-1/2 left-2 md:left-4 bg-white/80 p-2 rounded-full shadow-md hover:bg-white transition-colors" aria-label="Previous slide">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button id="slider-next" class="absolute top-1/2 -translate-y-1/2 right-2 md:right-4 bg-white/80 p-2 rounded-full shadow-md hover:bg-white transition-colors" aria-label="Next slide">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+
+                    <!-- Navigation Dots -->
+                    <div id="slider-dots" class="flex justify-center gap-2 mt-6">
+                        <!-- Dots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">Get In Touch</h2>
+                <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg">
+                    <form id="contact-form">
+                        <div id="contact-success" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                            <strong class="font-bold">Success!</strong>
+                            <span class="block sm:inline"> Your message has been sent. We'll get back to you soon.</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition duration-300">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <!-- Footer Logo/Info -->
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold text-white mb-2 block">NGO Name</a>
+                    <p class="text-sm">Building a better world, one community at a time.</p>
+                </div>
+
+                <!-- Social Media Links (Using placeholder SVGs) -->
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white" aria-label="Facebook">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5.06 3.66 9.21 8.44 9.97v-7.03H7.9v-2.9h2.54V9.8c0-2.5 1.5-3.88 3.77-3.88 1.08 0 2.15.2 2.15.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7.03c4.78-.76 8.44-4.9 8.44-9.97C22 6.53 17.5 2.04 12 2.04z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" aria-label="Twitter">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.46 6c-.77.34-1.6.57-2.46.67.88-.53 1.56-1.37 1.88-2.38-.83.49-1.75.85-2.72 1.04C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.27 0 .34.04.67.11.98-3.56-.18-6.72-1.88-8.84-4.48-.37.63-.58 1.37-.58 2.15 0 1.48.75 2.79 1.9 3.55-.7-.02-1.36-.21-1.94-.53v.05c0 2.07 1.47 3.8 3.42 4.19-.36.1-.74.15-1.14.15-.27 0-.54-.03-.8-.08.54 1.7 2.1 2.94 3.96 2.97-1.46 1.14-3.3 1.82-5.3 1.82-.34 0-.68-.02-1.02-.06 1.89 1.21 4.13 1.92 6.56 1.92 7.88 0 12.2-6.52 12.2-12.2 0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.22z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" aria-label="Instagram">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c-2.72 0-3.06.01-4.12.06-1.06.05-1.79.22-2.42.47-.64.25-1.17.59-1.7.1.13-.54.58-1.06 1.13-1.7.54-.64.88-1.17 1.13-2.42.25-1.06.42-1.79.47-4.12.05-1.06.06-1.4.06-4.12S11.99 2 12 2zm0 1.8c-2.67 0-2.99.01-4.05.06-1.03.05-1.63.21-2.2.46-.58.25-.99.58-1.44.1.04-.45.45-.86 1.01-1.44.45-.58.79-.99 1.04-2.2.25-1.03.41-1.63.46-4.05.05-1.06.06-1.38.06-4.05s-.01-2.99-.06-4.05c-.05-1.03-.21-1.63-.46-2.2-.25-.58-.58-.99-1.04-1.44-.45-.45-.86-1.01-1.44-2.2.25-.58.79-.99 1.04-1.03.57-.25 1.17-.41 2.2-.46 1.06-.05 1.38-.06 4.05-.06s2.99.01 4.05.06c1.03.05 1.63.21 2.2.46.58.25.99.58 1.44 1.04.45.45.86 1.01 1.44.58.25 1.03.41 1.63.46 2.2.05 1.06.06 1.38.06 4.05s-.01 2.99-.06 4.05c-.05 1.03-.21-1.63-.46 2.2-.25-.58-.58-.99-1.04 1.44-.45.45-.86 1.01-1.44.58-.25 1.03-.41 1.63-.46 2.2-.05 1.06-.06 1.38-.06 4.05zM12 7.2c-2.65 0-4.8 2.15-4.8 4.8s2.15 4.8 4.8 4.8 4.8-2.15 4.8-4.8-2.15-4.8-4.8-4.8zm0 7.8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm6.4-8.1c-.7 0-1.27-.57-1.27-1.27s.57-1.27 1.27-1.27 1.27.57 1.27 1.27-.57 1.27-1.27 1.27z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white" aria-label="LinkedIn">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11 5H5v11h3V8zm-1.5-2.25A1.75 1.75 0 0 0 4.75 7.5a1.75 1.75 0 0 0 3.5 0A1.75 1.75 0 0 0 6.5 5.75zM19 8h-3c-2.22 0-3 1.38-3 3.3v.7h3v-1.8c0-.6.3-1.2 1.2-1.2.9 0 1.2.6 1.2 1.2V19h3V12.1c0-2.3-1.1-4.1-3.6-4.1z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <hr class="border-gray-700 my-8">
+            <div class="text-center text-sm">
+                &copy; <span id="current-year"></span> NGO Name. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donation Modal -->
+    <div id="donate-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 opacity-0 transform scale-95">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-lg shadow-2xl transform scale-100">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Make a Donation</h3>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800" data-modal="donate-modal" aria-label="Close modal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <!-- Donation Form -->
+            <form id="donation-form">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Select Amount</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="donation-amount-btn flex-1 bg-gray-100 px-4 py-2 rounded-lg text-lg font-semibold text-gray-800 hover:bg-blue-100 hover:text-blue-700 border border-gray-200" data-amount="25">$25</button>
+                        <button type="button" class="donation-amount-btn flex-1 bg-gray-100 px-4 py-2 rounded-lg text-lg font-semibold text-gray-800 hover:bg-blue-100 hover:text-blue-700 border border-gray-200" data-amount="50">$50</button>
+                        <button type="button" class="donation-amount-btn flex-1 bg-gray-100 px-4 py-2 rounded-lg text-lg font-semibold text-gray-800 hover:bg-blue-100 hover:text-blue-700 border border-gray-200" data-amount="100">$100</button>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="custom-amount" class="block text-sm font-medium text-gray-700 mb-2">Or Enter Custom Amount</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">$</span>
+                        <input type="number" id="custom-amount" name="custom-amount" class="w-full pl-7 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="0.00" min="1">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="donor-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="donor-name" name="donor-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-6">
+                    <label for="donor-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="donor-email" name="donor-email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <p class="text-xs text-gray-500 mb-6">You will be redirected to our secure payment partner to complete your donation.</p>
+                <button type="submit" class="w-full bg-blue-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition duration-300">
+                    Proceed to Payment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Impact Story Modal (New Gemini Feature) -->
+    <div id="story-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 opacity-0 transform scale-95">
+        <div class="modal-content bg-white w-full max-w-lg p-8 rounded-lg shadow-2xl transform scale-100 max-h-[90vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-start mb-6 border-b pb-4">
+                <h3 id="story-modal-title" class="text-2xl font-bold text-gray-900"></h3>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 ml-4" data-modal="story-modal" aria-label="Close modal">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div id="story-content" class="text-gray-700 leading-relaxed min-h-[100px] flex items-center justify-center">
+                <!-- Content will be injected here -->
+                <div class="flex items-center space-x-2">
+                    <div class="spinner w-8 h-8 border-4 border-gray-200 rounded-full"></div>
+                    <span class="text-lg text-blue-600 font-medium">Generating an inspiring story...</span>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t text-sm text-gray-500">
+                <p>This impact story was dynamically generated by the Gemini large language model (LLM) to illustrate the potential and meaning behind our work.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div id="thanks-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 opacity-0 transform scale-95">
+        <div class="modal-content bg-white w-full max-w-sm p-8 rounded-lg shadow-2xl text-center transform scale-100">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Thank You!</h3>
+            <p class="text-gray-600 mb-6">Your generous support is greatly appreciated. Together, we are making a difference.</p>
+            <button class="close-modal-btn w-full bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition duration-300" data-modal="thanks-modal">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Gemini API Configuration ---
+        const apiKey = ""; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const MAX_RETRIES = 5;
+
+        /**
+         * Utility function for fetching with exponential backoff.
+         * Handles retries on transient errors.
+         */
+        async function fetchWithExponentialBackoff(url, options, retries = 0) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    if (response.status === 429 || response.status >= 500) {
+                        if (retries < MAX_RETRIES) {
+                            const delay = Math.pow(2, retries) * 1000 + Math.random() * 1000;
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            return fetchWithExponentialBackoff(url, options, retries + 1);
+                        }
+                    }
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                return response.json();
+            } catch (error) {
+                console.error("Fetch error after retries:", error);
+                throw error;
+            }
+        }
+
+        /**
+         * Generates an inspiring impact story using the Gemini API.
+         */
+        async function generateStory(activityName) {
+            const systemPrompt = `You are a dedicated NGO communications officer. Your task is to generate a single, highly engaging and heartwarming success story (around 150 words) based on the provided activity theme. The story must focus on a single person or family whose life was transformed by the activity. Do not use markdown headers.`;
+            
+            const userQuery = `Write a short, inspiring success story about a beneficiary of the "${activityName}" program.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            const options = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            try {
+                const result = await fetchWithExponentialBackoff(API_URL, options);
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                return text || "Error generating story: Received an empty or unexpected response from the AI.";
+            } catch (error) {
+                return "We're currently unable to generate new stories. Please try again later.";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // --- Mobile Menu Toggle ---
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Modal Elements ---
+            const donateModal = document.getElementById('donate-modal');
+            const thanksModal = document.getElementById('thanks-modal');
+            const storyModal = document.getElementById('story-modal'); // New Modal
+            const storyModalTitle = document.getElementById('story-modal-title');
+            const storyContent = document.getElementById('story-content');
+            
+            const donateBtns = document.querySelectorAll('.donate-btn');
+            const closeModalBtns = document.querySelectorAll('.close-modal-btn');
+            const readStoryBtns = document.querySelectorAll('.read-story-btn'); // New Buttons
+            
+            const donationForm = document.getElementById('donation-form');
+            const amountBtns = document.querySelectorAll('.donation-amount-btn');
+            const customAmountInput = document.getElementById('custom-amount');
+            const contactForm = document.getElementById('contact-form');
+            const contactSuccess = document.getElementById('contact-success');
+
+            // --- Modal Toggle Functions ---
+            const openModal = (modal) => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100', 'scale-100');
+                    modal.classList.remove('scale-95');
+                }, 10);
+            };
+
+            const closeModal = (modal) => {
+                modal.classList.add('opacity-0', 'scale-95');
+                modal.classList.remove('opacity-100', 'scale-100');
+                setTimeout(() => modal.classList.add('hidden'), 250); 
+            };
+
+            // Event Listeners for Opening Modals
+            donateBtns.forEach(btn => btn.addEventListener('click', () => openModal(donateModal)));
+
+            // Event Listeners for Closing Modals
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const modalId = e.currentTarget.dataset.modal;
+                    const modal = document.getElementById(modalId);
+                    if (modal) closeModal(modal);
+                });
+            });
+
+            // Close modal by clicking background
+            [donateModal, thanksModal, storyModal].forEach(modal => {
+                if (modal) {
+                    modal.addEventListener('click', (e) => {
+                        if (e.target === modal) closeModal(modal);
+                    });
+                }
+            });
+
+            // --- Gemini Impact Story Logic ---
+            readStoryBtns.forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const card = e.currentTarget.closest('.activity-card');
+                    const activityName = card.dataset.activityName;
+                    
+                    // 1. Reset and Open Modal
+                    storyModalTitle.textContent = `Impact Story: ${activityName}`;
+                    storyContent.innerHTML = `
+                        <div class="flex flex-col items-center justify-center space-y-4 py-8">
+                            <div class="spinner w-10 h-10 border-4 border-gray-200 border-t-blue-600 rounded-full"></div>
+                            <span class="text-lg text-blue-600 font-medium">Generating an uplifting story about ${activityName}...</span>
+                        </div>
+                    `;
+                    openModal(storyModal);
+
+                    // 2. Call Gemini API
+                    const storyText = await generateStory(activityName);
+
+                    // 3. Display Result
+                    // Simple conversion of paragraphs (split by double newline)
+                    const formattedStory = storyText.split('\n\n').map(p => `<p class="mb-4">${p}</p>`).join('');
+                    storyContent.innerHTML = `<div class="p-2">${formattedStory}</div>`;
+                });
+            });
+            
+            // --- Donation Form Logic ---
+            amountBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    customAmountInput.value = '';
+                    amountBtns.forEach(b => b.classList.remove('bg-blue-600', 'text-white'));
+                    btn.classList.add('bg-blue-600', 'text-white');
+                });
+            });
+            
+            customAmountInput.addEventListener('input', () => {
+                amountBtns.forEach(b => b.classList.remove('bg-blue-600', 'text-white'));
+            });
+
+            // Handle donation form submission
+            donationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const selectedBtn = document.querySelector('.donation-amount-btn.bg-blue-600');
+                const customAmount = customAmountInput.value;
+                let amount = 0;
+
+                if (customAmount) {
+                    amount = parseFloat(customAmount);
+                } else if (selectedBtn) {
+                    amount = parseFloat(selectedBtn.dataset.amount);
+                }
+
+                if (amount <= 0 || isNaN(amount)) {
+                    console.error("No valid amount selected");
+                    customAmountInput.classList.add('border-red-500', 'ring-2', 'ring-red-500');
+                    setTimeout(() => customAmountInput.classList.remove('border-red-500', 'ring-2', 'ring-red-500'), 500);
+                    return;
+                }
+
+                // In a real application, you would initialize a payment process here.
+                const paymentBaseUrl = 'https://paystack.com/pay/your-unique-link-here'; // Placeholder
+                console.log(`Redirecting to payment gateway for $${amount}...`);
+                
+                // For demonstration, we simulate success and show the thanks modal after a brief delay.
+                closeModal(donateModal);
+                openModal(thanksModal);
+                
+                // In a real application, you might do:
+                // window.location.href = `${paymentBaseUrl}?amount=${amount * 100}&email=${document.getElementById('donor-email').value}`;
+            });
+
+            // --- Contact Form Logic ---
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactSuccess.classList.remove('hidden');
+                contactForm.reset();
+                
+                setTimeout(() => {
+                    contactSuccess.classList.add('hidden');
+                }, 5000);
+            });
+
+            // --- Slider Logic ---
+            const sliderContainer = document.getElementById('slider-container');
+            const sliderPrev = document.getElementById('slider-prev');
+            const sliderNext = document.getElementById('slider-next');
+            const sliderDotsContainer = document.getElementById('slider-dots');
+            
+            if (sliderContainer && sliderPrev && sliderNext && sliderDotsContainer) {
+                const slides = sliderContainer.children;
+                const slideCount = slides.length;
+                let dots = [];
+
+                // 1. Generate Navigation Dots
+                for (let i = 0; i < slideCount; i++) {
+                    const dot = document.createElement('button');
+                    dot.classList.add('w-3', 'h-3', 'rounded-full', 'bg-gray-400', 'hover:bg-blue-600', 'transition-colors');
+                    dot.dataset.index = i;
+                    dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    dot.addEventListener('click', () => {
+                        sliderContainer.scrollTo({
+                            left: sliderContainer.clientWidth * i,
+                            behavior: 'smooth'
+                        });
+                    });
+                    sliderDotsContainer.appendChild(dot);
+                    dots.push(dot);
+                }
+
+                // 2. Function to update active dot
+                const updateDots = () => {
+                    // Calculate the current index based on scroll position and container width
+                    const scrollLeft = sliderContainer.scrollLeft;
+                    const containerWidth = sliderContainer.clientWidth;
+                    if (containerWidth === 0) return; // Prevent division by zero
+                    
+                    // Determine which slide is primarily in view
+                    const currentIndex = Math.round(scrollLeft / containerWidth);
+                    
+                    dots.forEach((dot, index) => {
+                        if (index === currentIndex) {
+                            dot.classList.add('bg-blue-600');
+                            dot.classList.remove('bg-gray-400');
+                        } else {
+                            dot.classList.add('bg-gray-400');
+                            dot.classList.remove('bg-blue-600');
+                        }
+                    });
+                };
+
+                // 3. Attach Prev/Next Button Listeners
+                sliderPrev.addEventListener('click', () => {
+                    sliderContainer.scrollBy({
+                        left: -sliderContainer.clientWidth,
+                        behavior: 'smooth'
+                    });
+                });
+
+                sliderNext.addEventListener('click', () => {
+                    sliderContainer.scrollBy({
+                        left: sliderContainer.clientWidth,
+                        behavior: 'smooth'
+                    });
+                });
+
+                // 4. Update dots on scroll end
+                let scrollTimer;
+                sliderContainer.addEventListener('scroll', () => {
+                    clearTimeout(scrollTimer);
+                    scrollTimer = setTimeout(updateDots, 100); 
+                });
+
+                // 5. Update on resize and initial load
+                window.addEventListener('resize', updateDots);
+                updateDots();
+            }
+            
+        });
+    </script>
+
+</body>
+</html>
